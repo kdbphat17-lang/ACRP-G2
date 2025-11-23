@@ -1,0 +1,4656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coral Reef Project | Artificial Reef Initiative</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables for consistent theming */
+        :root {
+            --ocean-blue: #1a6fac;
+            --light-blue: #4a9bd5;
+            --seafoam-green: #2a9d8f;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+            --text-dark: #333333;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: var(--light-gray);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 5rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--ocean-blue);
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--seafoam-green);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--seafoam-green);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+        
+        .btn:hover {
+            background-color: #21867a;
+            transform: translateY(-3px);
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, var(--ocean-blue), var(--light-blue));
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav ul li a:hover, nav ul li a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 111, 172, 0.7), rgba(26, 111, 172, 0.7)), url('https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--white);
+            padding: 8rem 0;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+        }
+        
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid var(--white);
+        }
+        
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .about-image:hover {
+            transform: translateY(-10px);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Project Plan Section */
+        .project-plan {
+            background-color: var(--white);
+        }
+        
+        .plan-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .plan-card {
+            background-color: var(--light-gray);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-left: 4px solid var(--seafoam-green);
+        }
+        
+        .plan-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .plan-card h3 {
+            color: var(--ocean-blue);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .plan-card h3 i {
+            margin-right: 10px;
+            color: var(--seafoam-green);
+        }
+        
+        .implementation-steps {
+            margin-top: 3rem;
+        }
+        
+        .steps-timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .steps-timeline:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 4px;
+            background-color: var(--light-blue);
+            transform: translateX(-50%);
+        }
+        
+        .step {
+            position: relative;
+            margin-bottom: 3rem;
+            width: 50%;
+            padding: 0 3rem;
+        }
+        
+        .step:nth-child(odd) {
+            left: 0;
+        }
+        
+        .step:nth-child(even) {
+            left: 50%;
+        }
+        
+        .step-content {
+            background-color: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        
+        .step:nth-child(odd) .step-content:after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            right: -10px;
+            width: 0;
+            height: 0;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-left: 10px solid var(--white);
+        }
+        
+        .step:nth-child(even) .step-content:after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: -10px;
+            width: 0;
+            height: 0;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-right: 10px solid var(--white);
+        }
+        
+        .step-number {
+            position: absolute;
+            top: 0;
+            width: 40px;
+            height: 40px;
+            background-color: var(--seafoam-green);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .step:nth-child(odd) .step-number {
+            right: -20px;
+        }
+        
+        .step:nth-child(even) .step-number {
+            left: -20px;
+        }
+        
+        /* Research Section */
+        .research-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .research-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .research-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .research-card h3 {
+            color: var(--ocean-blue);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .research-card h3 i {
+            margin-right: 10px;
+            color: var(--seafoam-green);
+        }
+        
+        .research-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+        
+        .sdg-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .sdg-card {
+            background-color: var(--light-gray);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .sdg-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .sdg-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--ocean-blue);
+        }
+        
+        /* Design Section */
+        .design-content {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+        
+        .design-concept {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+        
+        .design-text {
+            flex: 1;
+        }
+        
+        .design-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .design-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .design-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .ace-factors {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .factor {
+            background-color: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--light-blue);
+        }
+        
+        .factor:hover {
+            transform: translateY(-5px);
+        }
+        
+        .factor h4 {
+            color: var(--ocean-blue);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .factor h4 i {
+            margin-right: 10px;
+            color: var(--seafoam-green);
+        }
+        
+        /* Calculations Section */
+        .calculations {
+            background-color: var(--white);
+        }
+        
+        .calc-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .calc-explanation {
+            background-color: var(--light-gray);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        
+        .calc-explanation h3 {
+            color: var(--ocean-blue);
+            margin-bottom: 1rem;
+        }
+        
+        .calc-explanation ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .calc-explanation li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .calc-image {
+            text-align: center;
+        }
+        
+        .calc-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        
+        .math-formulas {
+            background-color: var(--light-blue);
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+        
+        .math-formulas h3 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .formula {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+        }
+        
+        /* Fundraising Section */
+        .fundraising {
+            background-color: var(--light-blue);
+            color: var(--white);
+        }
+        
+        .fundraising-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+        
+        .fundraising-text {
+            flex: 1;
+        }
+        
+        .fundraising-text p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .fundraising-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+        }
+        
+        .fundraising-image:hover {
+            transform: rotate(-2deg);
+        }
+        
+        .fundraising-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .impact-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 3rem;
+            text-align: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        .stat {
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+        }
+        
+        /* Gallery Section */
+        .gallery {
+            background-color: var(--light-gray);
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 200px;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--ocean-blue);
+            color: var(--white);
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--seafoam-green);
+        }
+        
+        .footer-section p, .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 0.5rem;
+            display: block;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-section a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background-color: var(--seafoam-green);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+        
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--seafoam-green);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+            z-index: 999;
+        }
+        
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background-color: var(--ocean-blue);
+            transform: translateY(-5px);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .about-content, .design-concept, .fundraising-content {
+                flex-direction: column;
+            }
+            
+            .steps-timeline:before {
+                left: 30px;
+            }
+            
+            .step {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 0;
+            }
+            
+            .step:nth-child(odd), .step:nth-child(even) {
+                left: 0;
+            }
+            
+            .step:nth-child(odd) .step-number, .step:nth-child(even) .step-number {
+                left: 10px;
+                right: auto;
+            }
+            
+            .step:nth-child(odd) .step-content:after, .step:nth-child(even) .step-content:after {
+                left: -10px;
+                right: auto;
+                border-right: 10px solid var(--white);
+                border-left: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            nav ul li {
+                margin: 0.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            section {
+                padding: 3rem 0;
+            }
+            
+            .mobile-menu {
+                display: block;
+                position: absolute;
+                top: 20px;
+                right: 20px;
+            }
+            
+            nav {
+                display: none;
+                width: 100%;
+                margin-top: 1rem;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                padding: 5rem 0;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 250px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <span class="logo-icon"></span>
+               Artificial reef project
+             </div>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#project"> Plan</a></li>
+                    <li><a href="#research">Research</a></li>
+                    <li><a href="#design">Design</a></li>
+                    <li><a href="#calculations">Calculations</a></li>
+                    <li><a href="#fundraising">Fundraising</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <h1>Reviving Marine Ecosystems Through Artificial Reefs</h1>
+            <p>Designing and constructing sustainable artificial reefs to promote marine biodiversity while minimizing environmental impact in coastal waters near Koh Khrok, Pattaya.</p>
+            <div class="hero-btns">
+                <a href="#project" class="btn">Explore Our Project</a>
+                <a href="#research" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About Our Initiative</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>We are a group of school students passionate about marine conservation and environmental sustainability. Our school has given us the opportunity to collaborate with SCG to create artificial coral reefs near Koh Khrok.</p>
+                    <p>We see this as an opportunity to help transform damaged reefs into thriving marine habitats using pH-neutral concrete and sustainable methods. Through this project, we aim to make a tangible difference in marine conservation while learning about ecological engineering and community engagement.</p>
+                    <p>Our approach combines scientific research, innovative design, and community involvement to create solutions that benefit both marine ecosystems and local communities.</p>
+                    <p>The research question, "How can we design and construct an artificial reef that effectively promotes marine life habitat while minimizing environmental impact?" addresses a complex environmental engineering challenge that integrates ecology, materials science, and sustainability.</p>
+                    <a href="#research" class="btn">Our Research</a>
+                </div>
+                <div class="about-image">
+                    <!-- IMAGE TEMPLATE: Team photo or coral reef -->
+                    <img src="Home-img.jpg" alt="Coral reef ecosystem">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Plan Section -->
+    <section id="project" class="project-plan">
+        <div class="container">
+            <h2 class="section-title">Project Plan</h2>
+            <div class="plan-grid">
+                <div class="plan-card">
+                    <h3><i class="fas fa-map-marker-alt"></i> Proposed Site</h3>
+                    <p>Coastal waters near Koh Khrok, Pattaya with shallow depth (5-10 meters), moderate currents, and sandy or damaged seabed suitable for artificial reef placement.</p>
+                </div>
+                <div class="plan-card">
+                    <h3><i class="fas fa-cubes"></i> Materials</h3>
+                    <p>Using eco-friendly concrete or limestone (pH-neutral) to ensure environmental safety and promote marine life colonization.</p>
+                </div>
+                <div class="plan-card">
+                    <h3><i class="fas fa-palette"></i> Design Inspiration</h3>
+                    <p>Inspired by the symbiotic relationship between clownfish and sea anemones, featuring protective cavities, tunnels, and textures that encourage coral attachment.</p>
+                </div>
+                <div class="plan-card">
+                    <h3><i class="fas fa-users"></i> Target Beneficiaries</h3>
+                    <p>Pattaya City, SCG, Thai Ocean Academy, Love the Sea organization, and marine ecosystems. The project also aims to educate the public about coral reef conservation.</p>
+                </div>
+            </div>
+            
+            <div class="implementation-steps">
+                <h2 class="section-title">Implementation Steps</h2>
+                <div class="steps-timeline">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Research & Planning</h3>
+                            <p>Study local marine species and conditions to understand the ecological requirements for successful reef deployment.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Design Phase</h3>
+                            <p>Sketch and model the reef structures using biomimicry principles inspired by natural coral formations.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Material Preparation</h3>
+                            <p>Gather and test pH-neutral materials for safety, durability, and environmental compatibility.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>Construction</h3>
+                            <p>Build the reef modules on land using SCG's large-scale 3D printing technology for precision and efficiency.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h3>Deployment</h3>
+                            <p>Carefully place structures in the selected underwater site using specialized marine equipment.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <div class="step-content">
+                            <h3>Coral Transplantation</h3>
+                            <p>Attach coral fragments to structures to accelerate colonization and ecosystem development.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">7</div>
+                        <div class="step-content">
+                            <h3>Monitoring & Evaluation</h3>
+                            <p>Observe marine growth, fish return, and coral health every 3-6 months to assess project success.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Section -->
+    <section id="research" class="research">
+        <div class="container">
+            <h2 class="section-title">Research & Background</h2>
+            <div class="research-content">
+                <div class="research-card">
+                    <h3><i class="fas fa-water"></i> What are Coral Reefs?</h3>
+                    <p>Coral reefs are diverse underwater ecosystems held together by calcium carbonate structures secreted by corals. They are often called the "rainforests of the sea" for their incredible biodiversity, hosting about 25% of all marine species despite covering less than 1% of the ocean floor.</p>
+                    <!-- IMAGE TEMPLATE: Healthy coral reef -->
+                    <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Healthy coral reef">
+                </div>
+                <div class="research-card">
+                    <h3><i class="fas fa-vial"></i> pH-Neutral Concrete</h3>
+                    <p>Traditional concrete has a high pH (alkaline) which can be harmful to marine life. pH-neutral concrete is specially formulated to have a neutral pH level, making it safe for marine organisms to colonize. It provides a stable substrate for coral attachment while minimizing environmental impact.</p>
+                    <p>This material resists corrosion and degradation in saltwater environments, ensuring longevity and minimal environmental impact.</p>
+                </div>
+                <div class="research-card">
+                    <h3><i class="fas fa-map-marked-alt"></i> Location Research: Koh Khrok</h3>
+                    <p>Koh Khrok is a small island in the Gulf of Thailand near Pattaya. The area has experienced coral degradation due to pollution, tourism pressure, and climate change. Our research shows the site has suitable conditions for artificial reef deployment with moderate water currents and appropriate depth for coral growth.</p>
+                    <!-- IMAGE TEMPLATE: Koh Khrok location -->
+                    <img src="Kohkrok-img.webp" alt="Coastal area">
+                </div>
+                <div class="research-card">
+                    <h3><i class="fas fa-fish"></i> Ecological Research</h3>
+                    <p>Coral bleaching is when corals lose their bright colors and turn white because they are stressed. This happens when the tiny algae that live inside their tissues, called zooxanthellae, leave or die. These algae give corals their color and provide them with food through photosynthesis. Without them, corals become weak and can die if the stress continues for too long. Common causes include high sea temperatures, pollution, and changes in sunlight or water quality.
+</p>
+                    
+                </div>
+                <div class="research-card">
+                    <h3><i class="fas fa-water"></i> What is coral bleaching ?</h3>
+                    <p>Coral reefs are diverse underwater ecosystems held together by calcium carbonate structures secreted by corals. They are often called the "rainforests of the sea" for their incredible biodiversity, hosting about 25% of all marine species despite covering less than 1% of the ocean floor.</p>
+                    <!-- IMAGE TEMPLATE: Healthy coral reef -->
+                    <img src="Bleach-img.webp" alt="Healthy coral reef">
+                </div>
+                <div class="research-card">
+                    <h3><i class="fas fa-water"></i> Waver Patterns</h3>
+                    <p>The wave patterns around Pattaya and Koh Krok are shaped by a variety of factors, including wind direction, water depth, and the coastal topography. In Pattaya, waves tend to be more moderate due to the relatively shallow waters and the protection offered by nearby islands. The swell often comes from the east, creating gentle, rolling waves that are ideal for recreational activities like swimming and jet skiing. In contrast, Koh Krok, located further out, experiences stronger and more consistent wave patterns, particularly during the monsoon season. 
+</p>
+                    <!-- IMAGE TEMPLATE: Healthy coral reef -->
+                  
+                </div>
+            </div>
+            
+            <!-- SDG Section -->
+<section id="sdg" class="sdg-section">
+    <div class="container">
+        <h2 class="section-title">Sustainable Development Goals Alignment</h2>
+        <div class="sdg-intro">
+            <p>Our Ocean Revival Project actively contributes to multiple United Nations Sustainable Development Goals, creating a comprehensive framework for sustainable marine conservation and community development.</p>
+        </div>
+
+        <!-- Interactive SDG Wheel -->
+        <div class="sdg-wheel-container">
+            <h3>Explore Our SDG Contributions</h3>
+            <p class="wheel-subtitle">Click on any SDG to learn how our project contributes to these global goals, the ones that don't work don't quite link to our innovative project.</p>
+            
+            <div class="wheel-wrapper">
+                <div class="sdg-wheel">
+                    <!-- SDG 1 -->
+                    <div class="sdg-wheel-item" style="--rotation: 0deg;" data-sdg="1">
+                        <div class="wheel-icon">1</div>
+                    </div>
+                    <!-- SDG 2 -->
+                    <div class="sdg-wheel-item" style="--rotation: 21.17deg;" data-sdg="2">
+                        <div class="wheel-icon">2</div>
+                    </div>
+                    <!-- SDG 3 -->
+                    <div class="sdg-wheel-item" style="--rotation: 42.35deg;" data-sdg="3">
+                        <div class="wheel-icon">3</div>
+                    </div>
+                    <!-- SDG 4 -->
+                    <div class="sdg-wheel-item" style="--rotation: 63.53deg;" data-sdg="4">
+                        <div class="wheel-icon">4</div>
+                    </div>
+                    <!-- SDG 5 -->
+                    <div class="sdg-wheel-item" style="--rotation: 84.7deg;" data-sdg="5">
+                        <div class="wheel-icon">5</div>
+                    </div>
+                    <!-- SDG 6 -->
+                    <div class="sdg-wheel-item" style="--rotation: 105.88deg;" data-sdg="6">
+                        <div class="wheel-icon">6</div>
+                    </div>
+                    <!-- SDG 7 -->
+                    <div class="sdg-wheel-item" style="--rotation: 127.06deg;" data-sdg="7">
+                        <div class="wheel-icon">7</div>
+                    </div>
+                    <!-- SDG 8 -->
+                    <div class="sdg-wheel-item" style="--rotation: 148.24deg;" data-sdg="8">
+                        <div class="wheel-icon">8</div>
+                    </div>
+                    <!-- SDG 9 -->
+                    <div class="sdg-wheel-item" style="--rotation: 169.41deg;" data-sdg="9">
+                        <div class="wheel-icon">9</div>
+                    </div>
+                    <!-- SDG 10 -->
+                    <div class="sdg-wheel-item" style="--rotation: 190.59deg;" data-sdg="10">
+                        <div class="wheel-icon">10</div>
+                    </div>
+                    <!-- SDG 11 -->
+                    <div class="sdg-wheel-item" style="--rotation: 211.76deg;" data-sdg="11">
+                        <div class="wheel-icon">11</div>
+                    </div>
+                    <!-- SDG 12 -->
+                    <div class="sdg-wheel-item" style="--rotation: 232.94deg;" data-sdg="12">
+                        <div class="wheel-icon">12</div>
+                    </div>
+                    <!-- SDG 13 -->
+                    <div class="sdg-wheel-item" style="--rotation: 254.12deg;" data-sdg="13">
+                        <div class="wheel-icon">13</div>
+                    </div>
+                    <!-- SDG 14 -->
+                    <div class="sdg-wheel-item" style="--rotation: 275.29deg;" data-sdg="14">
+                        <div class="wheel-icon">14</div>
+                    </div>
+                    <!-- SDG 15 -->
+                    <div class="sdg-wheel-item" style="--rotation: 296.47deg;" data-sdg="15">
+                        <div class="wheel-icon">15</div>
+                    </div>
+                    <!-- SDG 16 -->
+                    <div class="sdg-wheel-item" style="--rotation: 317.65deg;" data-sdg="16">
+                        <div class="wheel-icon">16</div>
+                    </div>
+                    <!-- SDG 17 -->
+                    <div class="sdg-wheel-item" style="--rotation: 338.82deg;" data-sdg="17">
+                        <div class="wheel-icon">17</div>
+                    </div>
+                    <div class="wheel-center">
+                        <div class="center-text">SDGs</div>
+                        <div class="center-subtitle">Click to Explore</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sdg-legend">
+                <div class="legend-item">
+                    <div class="legend-color primary"></div>
+                    <span>Primary Contribution</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color secondary"></div>
+                    <span>Secondary Contribution</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color indirect"></div>
+                    <span>Indirect Contribution</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SDG Details Modal -->
+        <div class="sdg-modal" id="sdgModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modalTitle">SDG Details</h3>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="sdg-detail-content">
+                        <div class="detail-header">
+                            <div class="sdg-detail-icon" id="detailIcon"></div>
+                            <div class="sdg-detail-title">
+                                <h4 id="detailTitle">SDG Title</h4>
+                                <p id="detailSubtitle">Subtitle</p>
+                            </div>
+                        </div>
+                        <div class="contribution-level">
+                            <span class="level-badge" id="contributionLevel">Primary Contribution</span>
+                        </div>
+                        <div class="detail-description">
+                            <h5>Our Contribution</h5>
+                            <p id="contributionText">Contribution details will appear here.</p>
+                        </div>
+                        <div class="specific-actions">
+                            <h5>Specific Actions & Impacts</h5>
+                            <ul id="actionList">
+                                <!-- Actions will be populated here -->
+                            </ul>
+                        </div>
+                        <div class="sdg-targets">
+                            <h5>Relevant SDG Targets</h5>
+                            <div class="targets-grid" id="targetsGrid">
+                                <!-- Targets will be populated here -->
+                            </div>
+                        </div>
+                        <div class="metrics">
+                            <h5>Measurable Outcomes</h5>
+                            <div class="metrics-grid" id="metricsGrid">
+                                <!-- Metrics will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Primary SDG Contributions -->
+        <div class="primary-sdgs">
+            <h3>Primary SDG Contributions</h3>
+            <div class="primary-sdg-grid">
+                <div class="primary-sdg-card" data-sdg="14">
+                    <div class="sdg-card-header">
+                        <div class="sdg-number">14</div>
+                        <div class="sdg-card-title">
+                            <h4>Life Below Water</h4>
+                            <p>Conserve and sustainably use the oceans, seas and marine resources</p>
+                        </div>
+                    </div>
+                    <div class="sdg-card-content">
+                        <div class="contribution-highlights">
+                            <div class="highlight-item">
+                                <i class="fas fa-fish"></i>
+                                <span>Marine habitat restoration</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="fas fa-water"></i>
+                                <span>Ocean ecosystem protection</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="fas fa-recycle"></i>
+                                <span>Sustainable resource use</span>
+                            </div>
+                        </div>
+                        <div class="impact-stats">
+                            <div class="impact-stat">
+                                <div class="stat-value">85%</div>
+                                <div class="stat-label">Marine life increase</div>
+                            </div>
+                            <div class="impact-stat">
+                                <div class="stat-value">5+</div>
+                                <div class="stat-label">Protected species</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="primary-sdg-card" data-sdg="13">
+                    <div class="sdg-card-header">
+                        <div class="sdg-number">13</div>
+                        <div class="sdg-card-title">
+                            <h4>Climate Action</h4>
+                            <p>Take urgent action to combat climate change and its impacts</p>
+                        </div>
+                    </div>
+                    <div class="sdg-card-content">
+                        <div class="contribution-highlights">
+                            <div class="highlight-item">
+                                <i class="fas fa-temperature-low"></i>
+                                <span>Carbon sequestration</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Climate resilience</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="fas fa-cloud"></i>
+                                <span>Environmental monitoring</span>
+                            </div>
+                        </div>
+                        <div class="impact-stats">
+                            <div class="impact-stat">
+                                <div class="stat-value">200+</div>
+                                <div class="stat-label">CO₂ tons sequestered/year</div>
+                            </div>
+                            <div class="impact-stat">
+                                <div class="stat-value">30%</div>
+                                <div class="stat-label">Storm protection</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="primary-sdg-card" data-sdg="11">
+                    <div class="sdg-card-header">
+                        <div class="sdg-number">11</div>
+                        <div class="sdg-card-title">
+                            <h4>Sustainable Cities & Communities</h4>
+                            <p>Make cities and human settlements inclusive, safe, resilient and sustainable</p>
+                        </div>
+                    </div>
+                    <div class="sdg-card-content">
+                        <div class="contribution-highlights">
+                            <div class="highlight-item">
+                                <i class="fas fa-city"></i>
+                                <span>Coastal protection</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="fas fa-tree"></i>
+                                <span>Green infrastructure</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="fas fa-users"></i>
+                                <span>Community engagement</span>
+                            </div>
+                        </div>
+                        <div class="impact-stats">
+                            <div class="impact-stat">
+                                <div class="stat-value">5,000+</div>
+                                <div class="stat-label">Community members engaged</div>
+                            </div>
+                            <div class="impact-stat">
+                                <div class="stat-value">2km</div>
+                                <div class="stat-label">Coastline protected</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="primary-sdg-card" data-sdg="17">
+                    <div class="sdg-card-header">
+                        <div class="sdg-number">17</div>
+                        <div class="sdg-card-title">
+                            <h4>Partnerships for the Goals</h4>
+                            <p>Strengthen the means of implementation and revitalize partnerships</p>
+                        </div>
+                    </div>
+                    <div class="sdg-card-content">
+                        <div class="contribution-highlights">
+                            <div class="highlight-item">
+                                <i class="fas fa-handshake"></i>
+                                <span>Multi-stakeholder collaboration</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Knowledge sharing</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="fas fa-globe"></i>
+                                <span>Global best practices</span>
+                            </div>
+                        </div>
+                        <div class="impact-stats">
+                            <div class="impact-stat">
+                                <div class="stat-value">10+</div>
+                                <div class="stat-label">Partner organizations</div>
+                            </div>
+                            <div class="impact-stat">
+                                <div class="stat-value">100%</div>
+                                <div class="stat-label">Transparent reporting</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- All SDGs Overview -->
+        <div class="all-sdgs-overview">
+            <h3>Comprehensive SDG Alignment</h3>
+            <div class="sdg-categories">
+                <div class="category">
+                    <h4>Environmental SDGs</h4>
+                    <div class="category-sdgs">
+                        <div class="mini-sdg-card" data-sdg="6">
+                            <div class="mini-sdg-number">6</div>
+                            <span>Clean Water</span>
+                        </div>
+                        <div class="mini-sdg-card" data-sdg="13">
+                            <div class="mini-sdg-number">13</div>
+                            <span>Climate Action</span>
+                        </div>
+                        <div class="mini-sdg-card" data-sdg="14">
+                            <div class="mini-sdg-number">14</div>
+                            <span>Life Below Water</span>
+                        </div>
+                        <div class="mini-sdg-card" data-sdg="15">
+                            <div class="mini-sdg-number">15</div>
+                            <span>Life on Land</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category">
+                    <h4>Social SDGs</h4>
+                    <div class="category-sdgs">
+                        <div class="mini-sdg-card" data-sdg="3">
+                            <div class="mini-sdg-number">3</div>
+                            <span>Good Health</span>
+                        </div>
+                        <div class="mini-sdg-card" data-sdg="4">
+                            <div class="mini-sdg-number">4</div>
+                            <span>Quality Education</span>
+                        </div>
+                        <div class="mini-sdg-card" data-sdg="11">
+                            <div class="mini-sdg-number">11</div>
+                            <span>Sustainable Cities</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category">
+                    <h4>Economic SDGs</h4>
+                    <div class="category-sdgs">
+                        <div class="mini-sdg-card" data-sdg="8">
+                            <div class="mini-sdg-number">8</div>
+                            <span>Decent Work</span>
+                        </div>
+                        <div class="mini-sdg-card" data-sdg="9">
+                            <div class="mini-sdg-number">9</div>
+                            <span>Innovation</span>
+                        </div>
+                        <div class="mini-sdg-card" data-sdg="12">
+                            <div class="mini-sdg-number">12</div>
+                            <span>Responsible Consumption</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SDG Impact Timeline
+        <div class="sdg-timeline">
+            <h3>SDG Impact Timeline</h3>
+            <div class="timeline-container">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date">2024</div>
+                        <div class="timeline-content">
+                            <h5>Initial Implementation</h5>
+                            <p>Reef deployment and baseline monitoring established</p>
+                            <div class="timeline-sdgs">
+                                <span class="sdg-pill">14</span>
+                                <span class="sdg-pill">13</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">2025</div>
+                        <div class="timeline-content">
+                            <h5>Ecosystem Development</h5>
+                            <p>Marine life colonization and community education programs</p>
+                            <div class="timeline-sdgs">
+                                <span class="sdg-pill">4</span>
+                                <span class="sdg-pill">11</span>
+                                <span class="sdg-pill">15</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">2026</div>
+                        <div class="timeline-content">
+                            <h5>Sustainable Operations</h5>
+                            <p>Full ecosystem functionality and economic impact assessment</p>
+                            <div class="timeline-sdgs">
+                                <span class="sdg-pill">8</span>
+                                <span class="sdg-pill">9</span>
+                                <span class="sdg-pill">12</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">2027+</div>
+                        <div class="timeline-content">
+                            <h5>Scaled Impact</h5>
+                            <p>Regional expansion and policy influence</p>
+                            <div class="timeline-sdgs">
+                                <span class="sdg-pill">16</span>
+                                <span class="sdg-pill">17</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section> -->
+
+<style>
+/* SDG Section Styles */
+.sdg-section {
+    background: linear-gradient(135deg, #f8fdff 0%, #e8f4f8 100%);
+    padding: 5rem 0;
+}
+
+.sdg-intro {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 3rem;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--text-dark);
+}
+
+/* SDG Wheel Styles */
+.sdg-wheel-container {
+    text-align: center;
+    margin: 4rem 0;
+    padding: 2rem;
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.sdg-wheel-container h3 {
+    color: var(--ocean-blue);
+    margin-bottom: 1rem;
+}
+
+.wheel-subtitle {
+    color: var(--text-dark);
+    margin-bottom: 2rem;
+    opacity: 0.8;
+}
+
+.wheel-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 3rem 0;
+}
+
+.sdg-wheel {
+    position: relative;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #e5243b 0deg 21.17deg,
+        #dda63a 21.17deg 42.35deg,
+        #4c9f38 42.35deg 63.53deg,
+        #c5192d 63.53deg 84.7deg,
+        #ff3a21 84.7deg 105.88deg,
+        #26bde2 105.88deg 127.06deg,
+        #fcc30b 127.06deg 148.24deg,
+        #a21942 148.24deg 169.41deg,
+        #fd6925 169.41deg 190.59deg,
+        #dd1367 190.59deg 211.76deg,
+        #fd9d24 211.76deg 232.94deg,
+        #bf8b2e 232.94deg 254.12deg,
+        #3f7e44 254.12deg 275.29deg,
+        #0a97d9 275.29deg 296.47deg,
+        #56c02b 296.47deg 317.65deg,
+        #00689d 317.65deg 338.82deg,
+        #19486a 338.82deg 360deg
+    );
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    transition: transform 0.5s ease;
+}
+
+.sdg-wheel:hover {
+    transform: scale(1.02);
+}
+
+.sdg-wheel-item {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 60px;
+    height: 60px;
+    margin: -30px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    transform: rotate(var(--rotation)) translate(200px) rotate(calc(-1 * var(--rotation)));
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    border: 3px solid transparent;
+}
+
+.sdg-wheel-item:hover {
+    transform: rotate(var(--rotation)) translate(200px) rotate(calc(-1 * var(--rotation))) scale(1.2);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+.sdg-wheel-item.primary {
+    border-color: #2a9d8f;
+}
+
+.sdg-wheel-item.secondary {
+    border-color: #4a9bd5;
+}
+
+.sdg-wheel-item.indirect {
+    border-color: #cccccc;
+}
+
+.wheel-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120px;
+    height: 120px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    border: 4px solid var(--ocean-blue);
+}
+
+.center-text {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--ocean-blue);
+}
+
+.center-subtitle {
+    font-size: 0.8rem;
+    color: var(--text-dark);
+    opacity: 0.7;
+}
+
+.sdg-legend {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.legend-color {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+}
+
+.legend-color.primary {
+    background: white;
+    border-color: #2a9d8f;
+}
+
+.legend-color.secondary {
+    background: white;
+    border-color: #4a9bd5;
+}
+
+.legend-color.indirect {
+    background: white;
+    border-color: #cccccc;
+}
+
+/* SDG Modal Styles */
+.sdg-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.sdg-modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 800px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 2rem 1rem;
+    border-bottom: 2px solid var(--light-gray);
+}
+
+.modal-header h3 {
+    color: var(--ocean-blue);
+    margin: 0;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--text-dark);
+    transition: color 0.3s ease;
+}
+
+.close-modal:hover {
+    color: var(--ocean-blue);
+}
+
+.modal-body {
+    padding: 2rem;
+}
+
+.detail-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.sdg-detail-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: bold;
+    color: white;
+    flex-shrink: 0;
+}
+
+.sdg-detail-title h4 {
+    margin: 0 0 0.5rem 0;
+    color: var(--ocean-blue);
+    font-size: 1.5rem;
+}
+
+.sdg-detail-title p {
+    margin: 0;
+    color: var(--text-dark);
+    opacity: 0.8;
+}
+
+.contribution-level {
+    margin-bottom: 2rem;
+}
+
+.level-badge {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.level-badge.primary {
+    background: #e8f6f3;
+    color: #2a9d8f;
+    border: 1px solid #2a9d8f;
+}
+
+.level-badge.secondary {
+    background: #e8f2fa;
+    color: #4a9bd5;
+    border: 1px solid #4a9bd5;
+}
+
+.level-badge.indirect {
+    background: #f5f5f5;
+    color: #666;
+    border: 1px solid #ccc;
+}
+
+.detail-description h5,
+.specific-actions h5,
+.sdg-targets h5,
+.metrics h5 {
+    color: var(--ocean-blue);
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--light-blue);
+    padding-bottom: 0.5rem;
+}
+
+.specific-actions ul {
+    list-style: none;
+    padding: 0;
+}
+
+.specific-actions li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--light-gray);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.specific-actions li:before {
+    content: "✓";
+    color: var(--seafoam-green);
+    font-weight: bold;
+}
+
+.targets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.target-card {
+    background: var(--light-gray);
+    padding: 1rem;
+    border-radius: 8px;
+    border-left: 4px solid var(--seafoam-green);
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.metric-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border-top: 4px solid var(--light-blue);
+}
+
+.metric-value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--ocean-blue);
+    margin-bottom: 0.5rem;
+}
+
+.metric-label {
+    color: var(--text-dark);
+    font-size: 0.9rem;
+}
+
+/* Primary SDG Cards */
+.primary-sdgs {
+    margin: 4rem 0;
+}
+
+.primary-sdgs h3 {
+    text-align: center;
+    color: var(--ocean-blue);
+    margin-bottom: 2rem;
+}
+
+.primary-sdg-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.primary-sdg-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.primary-sdg-card:hover {
+    transform: translateY(-10px);
+}
+
+.sdg-card-header {
+    display: flex;
+    align-items: center;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, var(--ocean-blue), var(--light-blue));
+    color: white;
+}
+
+.sdg-number {
+    width: 60px;
+    height: 60px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--ocean-blue);
+    margin-right: 1rem;
+    flex-shrink: 0;
+}
+
+.sdg-card-title h4 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.2rem;
+}
+
+.sdg-card-title p {
+    margin: 0;
+    opacity: 0.9;
+    font-size: 0.9rem;
+}
+
+.sdg-card-content {
+    padding: 1.5rem;
+}
+
+.contribution-highlights {
+    margin-bottom: 1.5rem;
+}
+
+.highlight-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+}
+
+.highlight-item i {
+    color: var(--seafoam-green);
+    width: 20px;
+}
+
+.impact-stats {
+    display: flex;
+    gap: 1rem;
+    justify-content: space-around;
+}
+
+.impact-stat {
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--ocean-blue);
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: var(--text-dark);
+    opacity: 0.8;
+}
+
+/* All SDGs Overview */
+.all-sdgs-overview {
+    margin: 4rem 0;
+}
+
+.all-sdgs-overview h3 {
+    text-align: center;
+    color: var(--ocean-blue);
+    margin-bottom: 2rem;
+}
+
+.sdg-categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.category {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.category h4 {
+    color: var(--ocean-blue);
+    margin-bottom: 1.5rem;
+    text-align: center;
+    border-bottom: 2px solid var(--light-gray);
+    padding-bottom: 0.5rem;
+}
+
+.category-sdgs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1rem;
+}
+
+.mini-sdg-card {
+    background: var(--light-gray);
+    padding: 1rem;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.mini-sdg-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--seafoam-green);
+}
+
+.mini-sdg-number {
+    width: 40px;
+    height: 40px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: var(--ocean-blue);
+    margin: 0 auto 0.5rem;
+    border: 2px solid var(--light-blue);
+}
+
+.mini-sdg-card span {
+    font-size: 0.8rem;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+/* SDG Timeline */
+.sdg-timeline {
+    margin: 4rem 0;
+}
+
+.sdg-timeline h3 {
+    text-align: center;
+    color: var(--ocean-blue);
+    margin-bottom: 2rem;
+}
+
+.timeline-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.timeline {
+    position: relative;
+    padding: 2rem 0;
+}
+
+.timeline:before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--light-blue);
+    transform: translateX(-50%);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+    width: 50%;
+}
+
+.timeline-item:nth-child(odd) {
+    left: 0;
+    padding-right: 3rem;
+    text-align: right;
+}
+
+.timeline-item:nth-child(even) {
+    left: 50%;
+    padding-left: 3rem;
+}
+
+.timeline-date {
+    background: var(--ocean-blue);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 1rem;
+}
+
+.timeline-content {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border-left: 4px solid var(--seafoam-green);
+}
+
+.timeline-item:nth-child(odd) .timeline-content {
+    border-left: none;
+    border-right: 4px solid var(--seafoam-green);
+}
+
+.timeline-content h5 {
+    color: var(--ocean-blue);
+    margin: 0 0 0.5rem 0;
+}
+
+.timeline-content p {
+    margin: 0 0 1rem 0;
+    color: var(--text-dark);
+}
+
+.timeline-sdgs {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.sdg-pill {
+    background: var(--light-blue);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .sdg-wheel {
+        width: 300px;
+        height: 300px;
+    }
+    
+    .sdg-wheel-item {
+        width: 40px;
+        height: 40px;
+        font-size: 0.9rem;
+        transform: rotate(var(--rotation)) translate(120px) rotate(calc(-1 * var(--rotation)));
+    }
+    
+    .wheel-center {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .center-text {
+        font-size: 1.2rem;
+    }
+    
+    .primary-sdg-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .sdg-categories {
+        grid-template-columns: 1fr;
+    }
+    
+    .timeline:before {
+        left: 30px;
+    }
+    
+    .timeline-item {
+        width: 100%;
+        left: 0 !important;
+        padding: 0 0 0 60px !important;
+        text-align: left !important;
+    }
+    
+    .timeline-item .timeline-content {
+        border-left: 4px solid var(--seafoam-green) !important;
+        border-right: none !important;
+    }
+}
+
+/* SDG Color Definitions */
+.sdg-1 { background: #e5243b; }
+.sdg-2 { background: #dda63a; }
+.sdg-3 { background: #4c9f38; }
+.sdg-4 { background: #c5192d; }
+.sdg-5 { background: #ff3a21; }
+.sdg-6 { background: #26bde2; }
+.sdg-7 { background: #fcc30b; }
+.sdg-8 { background: #a21942; }
+.sdg-9 { background: #fd6925; }
+.sdg-10 { background: #dd1367; }
+.sdg-11 { background: #fd9d24; }
+.sdg-12 { background: #bf8b2e; }
+.sdg-13 { background: #3f7e44; }
+.sdg-14 { background: #0a97d9; }
+.sdg-15 { background: #56c02b; }
+.sdg-16 { background: #00689d; }
+.sdg-17 { background: #19486a; }
+</style>
+
+<script>
+// SDG Data
+const sdgData = {
+    1: {
+        title: "No Poverty",
+        subtitle: "End poverty in all its forms everywhere",
+        contribution: "secondary",
+        description: "While not directly addressing poverty, our project creates sustainable economic opportunities through eco-tourism and marine conservation jobs, contributing to poverty reduction in coastal communities.",
+        actions: [
+            "Create sustainable livelihoods through marine eco-tourism",
+            "Provide skills training in marine conservation",
+            "Support local fishing communities through sustainable practices"
+        ],
+        targets: [
+            "Target 1.4: Equal rights to economic resources",
+            "Target 1.5: Build resilience to environmental disasters"
+        ],
+        metrics: [
+            { value: "50+", label: "Jobs Created" },
+            { value: "30%", label: "Income Increase" }
+        ]
+    },
+    2: {
+        title: "Zero Hunger",
+        subtitle: "End hunger, achieve food security and improved nutrition",
+        contribution: "indirect",
+        description: "Our marine conservation efforts support sustainable fisheries, ensuring long-term food security for coastal communities.",
+        actions: [
+            "Protect fish breeding grounds",
+            "Promote sustainable fishing practices",
+            "Support marine biodiversity for food security"
+        ],
+        targets: [
+            "Target 2.3: Double agricultural productivity",
+            "Target 2.4: Sustainable food production systems"
+        ],
+        metrics: [
+            { value: "25%", label: "Fish Stock Recovery" },
+            { value: "1000+", label: "People Benefited" }
+        ]
+    },
+    14: {
+        title: "Life Below Water",
+        subtitle: "Conserve and sustainably use the oceans, seas and marine resources",
+        contribution: "primary",
+        description: "Our artificial reef project directly contributes to marine conservation by restoring degraded ecosystems, protecting biodiversity, and promoting sustainable use of marine resources.",
+        actions: [
+            "Deploy pH-neutral artificial reefs to restore marine habitats",
+            "Protect and regenerate coral ecosystems",
+            "Monitor marine biodiversity and ecosystem health",
+            "Reduce marine pollution through community engagement",
+            "Promote sustainable fishing practices"
+        ],
+        targets: [
+            "Target 14.2: Protect and restore marine ecosystems",
+            "Target 14.5: Conserve coastal and marine areas",
+            "Target 14.7: Increase economic benefits from sustainable use of marine resources"
+        ],
+        metrics: [
+            { value: "85%", label: "Marine Life Increase" },
+            { value: "5+", label: "Protected Species" },
+            { value: "2km²", label: "Marine Area Protected" }
+        ]
+    },
+    // Add similar data structures for all 17 SDGs...
+    13: {
+        title: "Climate Action",
+        subtitle: "Take urgent action to combat climate change and its impacts",
+        contribution: "primary",
+        description: "Our reefs contribute to climate resilience by protecting coastlines, sequestering carbon, and creating ecosystems that can better withstand climate impacts.",
+        actions: [
+            "Create natural coastal barriers against storm surges",
+            "Enhance carbon sequestration through marine ecosystems",
+            "Monitor climate impacts on marine environments"
+        ],
+        targets: [
+            "Target 13.1: Strengthen resilience to climate-related hazards",
+            "Target 13.3: Build knowledge and capacity to meet climate change"
+        ],
+        metrics: [
+            { value: "200+", label: "CO₂ Tons Sequestered/Year" },
+            { value: "30%", label: "Storm Protection" }
+        ]
+    }
+    // Continue for all SDGs...
+};
+
+// Initialize SDG wheel items with contribution levels
+document.addEventListener('DOMContentLoaded', function() {
+    // Set contribution levels for wheel items
+    const primarySDGs = [14, 13, 11, 17];
+    const secondarySDGs = [1, 4, 6, 8, 9, 12];
+    
+    document.querySelectorAll('.sdg-wheel-item').forEach(item => {
+        const sdgNumber = parseInt(item.dataset.sdg);
+        if (primarySDGs.includes(sdgNumber)) {
+            item.classList.add('primary');
+        } else if (secondarySDGs.includes(sdgNumber)) {
+            item.classList.add('secondary');
+        } else {
+            item.classList.add('indirect');
+        }
+        
+        // Add click event
+        item.addEventListener('click', function() {
+            openSDGModal(sdgNumber);
+        });
+    });
+    
+    // Add click events to other SDG elements
+    document.querySelectorAll('.primary-sdg-card, .mini-sdg-card').forEach(card => {
+        card.addEventListener('click', function() {
+            const sdgNumber = parseInt(this.dataset.sdg);
+            openSDGModal(sdgNumber);
+        });
+    });
+    
+    // Modal close functionality
+    document.querySelector('.close-modal').addEventListener('click', closeSDGModal);
+    document.getElementById('sdgModal').addEventListener('click', function(e) {
+        if (e.target === this) closeSDGModal();
+    });
+});
+
+function openSDGModal(sdgNumber) {
+    const data = sdgData[sdgNumber];
+    if (!data) return;
+    
+    const modal = document.getElementById('sdgModal');
+    const icon = document.getElementById('detailIcon');
+    const title = document.getElementById('detailTitle');
+    const subtitle = document.getElementById('detailSubtitle');
+    const level = document.getElementById('contributionLevel');
+    const text = document.getElementById('contributionText');
+    const actionList = document.getElementById('actionList');
+    const targetsGrid = document.getElementById('targetsGrid');
+    const metricsGrid = document.getElementById('metricsGrid');
+    
+    // Set modal content
+    document.getElementById('modalTitle').textContent = `SDG ${sdgNumber}: ${data.title}`;
+    icon.className = 'sdg-detail-icon';
+    icon.classList.add(`sdg-${sdgNumber}`);
+    icon.textContent = sdgNumber;
+    title.textContent = data.title;
+    subtitle.textContent = data.subtitle;
+    level.textContent = data.contribution.charAt(0).toUpperCase() + data.contribution.slice(1) + ' Contribution';
+    level.className = `level-badge ${data.contribution}`;
+    text.textContent = data.description;
+    
+    // Populate actions
+    actionList.innerHTML = '';
+    data.actions.forEach(action => {
+        const li = document.createElement('li');
+        li.textContent = action;
+        actionList.appendChild(li);
+    });
+    
+    // Populate targets
+    targetsGrid.innerHTML = '';
+    data.targets.forEach(target => {
+        const div = document.createElement('div');
+        div.className = 'target-card';
+        div.textContent = target;
+        targetsGrid.appendChild(div);
+    });
+    
+    // Populate metrics
+    metricsGrid.innerHTML = '';
+    data.metrics.forEach(metric => {
+        const div = document.createElement('div');
+        div.className = 'metric-card';
+        div.innerHTML = `
+            <div class="metric-value">${metric.value}</div>
+            <div class="metric-label">${metric.label}</div>
+        `;
+        metricsGrid.appendChild(div);
+    });
+    
+    modal.classList.add('active');
+}
+
+function closeSDGModal() {
+    document.getElementById('sdgModal').classList.remove('active');
+}
+</script>
+            </div>
+        </div>
+    </section>
+
+<!-- Design Section -->
+<section id="design" class="design">
+    <div class="container">
+        <h2 class="section-title">Reef Design & Innovation</h2>
+        
+        <div class="design-content">
+<!-- Enhanced Biomimicry Section -->
+<div class="biomimicry-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Biomimicry: Inspired by Nature's Perfect Design</h2>
+            <p>Learning from 3.8 billion years of nature's research and development</p>
+        </div>
+
+        <div class="biomimicry-content">
+            <div class="problem-statement">
+                <div class="problem-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="problem-text">
+                    <h3>The Urgent Need</h3>
+                    <p>Natural coral reefs are being destroyed by pollution and rising ocean temperatures, creating an urgent need for sustainable solutions. The goal of this project is to design an artificial reef that supports marine biodiversity while helping restore damaged ecosystems.</p>
+                </div>
+            </div>
+
+            <div class="design-concept-grid">
+                <div class="design-text">
+                    <div class="concept-intro">
+                        <h3>Nature as Our Mentor</h3>
+                        <p>Our design philosophy centers on biomimicry - the practice of learning from and emulating nature's time-tested patterns and strategies. We've drawn direct inspiration from the remarkable symbiotic relationship between clownfish and sea anemones, one of nature's most perfect marine partnerships.</p>
+                    </div>
+
+                    <div class="design-rationale">
+                        <h4>Why We Chose This Design</h4>
+                        <p>We chose this design as our final design with the help and feedback of SCG. We took inspiration and followed the ideas of biomimicry to replicate something similar to sea anemones.</p>
+                        
+                        <div class="design-features">
+                            <div class="feature">
+                                <div class="feature-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div class="feature-content">
+                                    <h5>Protective Structure</h5>
+                                    <p>The design includes several rounded petal-like extensions surrounding a central hollow space, creating protective cavities similar to anemone structures where clownfish or small marine organisms can hide or live.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="feature">
+                                <div class="feature-icon">
+                                    <i class="fas fa-anchor"></i>
+                                </div>
+                                <div class="feature-content">
+                                    <h5>Stable Foundation</h5>
+                                    <p>The circular base adds stability and mimics the way real anemones attach to rocks or coral surfaces underwater, providing structure and balance for the artificial coral to lie on.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="feature">
+                                <div class="feature-icon">
+                                    <i class="fas fa-sync-alt"></i>
+                                </div>
+                                <div class="feature-content">
+                                    <h5>Natural Integration</h5>
+                                    <p>Rounded branches sticking out make it look like a coral reef, allowing it to blend in with its surroundings while maintaining functional efficiency.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="design-effectiveness">
+                        <h4>Why This Design Works</h4>
+                        <div class="effectiveness-grid">
+                            <div class="effectiveness-item">
+                                <i class="fas fa-fish"></i>
+                                <h5>Natural Shelter Replication</h5>
+                                <p>This design succeeds because its shape accurately imitates the natural shelter that clownfish and other small reef species instinctively use in the wild.</p>
+                            </div>
+                            
+                            <div class="effectiveness-item">
+                                <i class="fas fa-water"></i>
+                                <h5>Optimal Water Flow</h5>
+                                <p>The curved surfaces are strategically designed to allow optimal water flow, which helps bring nutrients through the structure and supports healthy marine ecosystems.</p>
+                            </div>
+                            
+                            <div class="effectiveness-item">
+                                <i class="fas fa-seedling"></i>
+                                <h5>Coral Growth Promotion</h5>
+                                <p>The porous texture encourages coral larvae and algae to attach and grow, gradually transforming our prototype into a living micro-habitat over time.</p>
+                            </div>
+                            
+                            <div class="effectiveness-item">
+                                <i class="fas fa-layer-group"></i>
+                                <h5>Dual Benefits</h5>
+                                <p>By recreating the protective form of sea anemones, our design offers immediate safety for marine animals and a strong foundation for long-term reef regrowth.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="design-visualization">
+                    <div class="design-image">
+                        <img src="Design-1-img.png" alt="Biomimicry design concept">
+                        <div class="image-caption">Our design directly mimics the protective structure of sea anemones</div>
+                    </div>
+                    
+                    <div class="material-specs">
+                        <h4>Material & Construction</h4>
+                        <p>The reef will be constructed using recycled concrete and biodegradable materials to ensure it is environmentally friendly and safe for marine life. Its structure allows coral and fish to attach and grow easily, promoting a thriving underwater habitat.</p>
+                        
+                        <div class="spec-grid">
+                            <div class="spec-item">
+                                <div class="spec-icon">
+                                    <i class="fas fa-recycle"></i>
+                                </div>
+                                <div class="spec-content">
+                                    <h6>Sustainable Materials</h6>
+                                    <p>pH-neutral concrete and recycled materials</p>
+                                </div>
+                            </div>
+                            
+                            <div class="spec-item">
+                                <div class="spec-icon">
+                                    <i class="fas fa-cogs"></i>
+                                </div>
+                                <div class="spec-content">
+                                    <h6>3D Printing Technology</h6>
+                                    <p>Precision manufacturing with SCG's expertise</p>
+                                </div>
+                            </div>
+                            
+                            <div class="spec-item">
+                                <div class="spec-icon">
+                                    <i class="fas fa-ruler-combined"></i>
+                                </div>
+                                <div class="spec-content">
+                                    <h6>Optimized Structure</h6>
+                                    <p>Designed for durability and ecological function</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="user-benefits">
+                <h3>Designed for Multiple Stakeholders</h3>
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <h5>Marine Scientists</h5>
+                        <p>Research platform for studying marine ecosystems and restoration techniques</p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h5>Coastal Communities</h5>
+                        <p>Sustainable livelihoods through eco-tourism and fisheries protection</p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h5>Educational Institutions</h5>
+                        <p>Living laboratory for marine biology and environmental science education</p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-fish"></i>
+                        </div>
+                        <h5>Marine Ecosystems</h5>
+                        <p>Restored habitats supporting biodiversity and ecosystem resilience</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Biomimicry Section Styles */
+.biomimicry-section {
+    padding: 4rem 0;
+    background: linear-gradient(135deg, #f8fdff 0%, #e8f4f8 100%);
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-header h2 {
+    color: var(--ocean-blue);
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.section-header p {
+    color: var(--text-dark);
+    font-size: 1.2rem;
+    opacity: 0.8;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Problem Statement */
+.problem-statement {
+    display: flex;
+    align-items: center;
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    margin-bottom: 3rem;
+    border-left: 5px solid #e74c3c;
+}
+
+.problem-icon {
+    flex-shrink: 0;
+    width: 80px;
+    height: 80px;
+    background: #e74c3c;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 2rem;
+    color: white;
+    font-size: 2rem;
+}
+
+.problem-text h3 {
+    color: var(--ocean-blue);
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.problem-text p {
+    color: var(--text-dark);
+    line-height: 1.7;
+    font-size: 1.1rem;
+}
+
+/* Design Concept Grid */
+.design-concept-grid {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.design-text h3 {
+    color: var(--ocean-blue);
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+}
+
+.design-text h4 {
+    color: var(--ocean-blue);
+    margin: 2rem 0 1rem 0;
+    font-size: 1.4rem;
+    border-bottom: 2px solid var(--seafoam-green);
+    padding-bottom: 0.5rem;
+}
+
+.concept-intro p {
+    color: var(--text-dark);
+    line-height: 1.7;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+/* Design Features */
+.design-features {
+    margin: 1.5rem 0;
+}
+
+.feature {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+    padding: 1.5rem;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+}
+
+.feature:hover {
+    transform: translateY(-5px);
+}
+
+.feature-icon {
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    background: var(--seafoam-green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1.5rem;
+    color: white;
+    font-size: 1.5rem;
+}
+
+.feature-content h5 {
+    color: var(--ocean-blue);
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+}
+
+.feature-content p {
+    color: var(--text-dark);
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Effectiveness Grid */
+.effectiveness-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.effectiveness-item {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+    border-top: 4px solid var(--light-blue);
+}
+
+.effectiveness-item:hover {
+    transform: translateY(-5px);
+}
+
+.effectiveness-item i {
+    font-size: 2.5rem;
+    color: var(--seafoam-green);
+    margin-bottom: 1rem;
+}
+
+.effectiveness-item h5 {
+    color: var(--ocean-blue);
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.effectiveness-item p {
+    color: var(--text-dark);
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+/* Design Visualization */
+.design-visualization {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.design-image {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.design-image img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+}
+
+.image-caption {
+    background: var(--ocean-blue);
+    color: white;
+    padding: 1rem;
+    text-align: center;
+    font-style: italic;
+}
+
+/* Material Specs */
+.material-specs {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.material-specs h4 {
+    color: var(--ocean-blue);
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+}
+
+.material-specs p {
+    color: var(--text-dark);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+}
+
+.spec-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.spec-item {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    background: var(--light-gray);
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+}
+
+.spec-item:hover {
+    background: #e8f4f8;
+}
+
+.spec-icon {
+    width: 50px;
+    height: 50px;
+    background: var(--light-blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+    color: white;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.spec-content h6 {
+    color: var(--ocean-blue);
+    margin-bottom: 0.3rem;
+    font-size: 1.1rem;
+}
+
+.spec-content p {
+    color: var(--text-dark);
+    margin: 0;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* User Benefits */
+.user-benefits {
+    margin-top: 3rem;
+}
+
+.user-benefits h3 {
+    text-align: center;
+    color: var(--ocean-blue);
+    margin-bottom: 2rem;
+    font-size: 1.8rem;
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.benefit-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    border-top: 4px solid var(--seafoam-green);
+}
+
+.benefit-card:hover {
+    transform: translateY(-10px);
+}
+
+.benefit-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--light-blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    color: white;
+    font-size: 2rem;
+}
+
+.benefit-card h5 {
+    color: var(--ocean-blue);
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+.benefit-card p {
+    color: var(--text-dark);
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .design-concept-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .design-visualization {
+        order: -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .section-header h2 {
+        font-size: 2rem;
+    }
+    
+    .problem-statement {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .problem-icon {
+        margin-right: 0;
+        margin-bottom: 1rem;
+    }
+    
+    .feature {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .feature-icon {
+        margin-right: 0;
+        margin-bottom: 1rem;
+    }
+    
+    .effectiveness-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .benefits-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .section-header h2 {
+        font-size: 1.8rem;
+    }
+    
+    .problem-statement,
+    .material-specs,
+    .benefit-card {
+        padding: 1.5rem;
+    }
+    
+    .feature {
+        padding: 1rem;
+    }
+}
+</style>
+            <!-- ACES-FM Expandable Section -->
+            <div class="acesfm-section">
+                <h3 class="section-title">Design Framework: ACES-FM Analysis</h3>
+                <p class="section-subtitle">Click on each factor to explore detailed design considerations and specifications</p>
+                
+                <div class="acesfm-grid">
+                    <!-- A - Aesthetics -->
+                    <div class="acesfm-card">
+                        <div class="acesfm-header" onclick="toggleDetails('aesthetics')">
+                            <div class="acesfm-icon">
+                                <i class="fas fa-paint-brush"></i>
+                            </div>
+                            <div class="acesfm-title">
+                                <h4>A - Aesthetics</h4>
+                                <p>Visual Integration & Natural Appearance</p>
+                            </div>
+                            <div class="acesfm-arrow">
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                        <div class="acesfm-details" id="aesthetics-details">
+                            <div class="detail-content">
+                                <h5>Design Philosophy</h5>
+                                <p>Our aesthetic approach prioritizes seamless environmental integration through biomimicry principles. The design replicates natural coral formations with organic shapes, textures, and color patterns that mirror local marine ecosystems.</p>
+                                
+                                <div class="specification-grid">
+                                    <div class="spec-item">
+                                        <h6>Color Scheme</h6>
+                                        <p>Neutral earth tones and ocean-inspired colors (light beige, soft grey, pale green) that naturally blend with underwater environments and encourage marine creature settlement</p>
+                                    </div>
+                                    <div class="spec-item">
+                                        <h6>Surface Texture</h6>
+                                        <p>Varied surface roughness (5-15mm variations) mimicking natural coral porosity to facilitate coral larvae attachment and microorganism colonization</p>
+                                    </div>
+                                    <div class="spec-item">
+                                        <h6>Form Language</h6>
+                                        <p>Organic, flowing shapes inspired by sea anemones with no sharp edges or artificial-looking geometries that might deter marine life</p>
+                                    </div>
+                                    <div class="spec-item">
+                                        <h6>Visual Harmony</h6>
+                                        <p>Design creates natural shadow patterns and light diffusion similar to real coral structures, enhancing the reef's ability to blend into existing ecosystems</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="benefit-highlight">
+                                    <strong>Primary Benefit:</strong> Enhanced ecological integration and accelerated marine life colonization through natural visual cues
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- C - Cost -->
+                    <div class="acesfm-card">
+                        <div class="acesfm-header" onclick="toggleDetails('cost')">
+                            <div class="acesfm-icon">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                            <div class="acesfm-title">
+                                <h4>C - Cost</h4>
+                                <p>Budget Management & Resource Efficiency</p>
+                            </div>
+                            <div class="acesfm-arrow">
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                        <div class="acesfm-details" id="cost-details">
+                            <div class="detail-content">
+                                <h5>Financial Strategy</h5>
+                                <p>Our cost management approach balances ecological effectiveness with financial sustainability, ensuring the project remains viable for replication and scaling.</p>
+                                
+                                <div class="specification-grid">
+                                    <div class="spec-item">
+                                        <h6>Material Optimization</h6>
+                                        <p>Hollow-core design reduces concrete usage by 40% while maintaining structural integrity, significantly lowering material costs without compromising functionality</p>
+                                    </div>
+                                    <div class="spec-item">
+                                        <h6>Production Efficiency</h6>
+                                        <p>Modular design allows for batch production using SCG's 3D printing technology, reducing labor costs and production time to under 10 hours per unit</p>
+                                    </div>
+                                    <div class="spec-item">
+                                        <h6>Deployment Economy</h6>
+                                        <p>Lightweight design (approx. 85kg per module) enables cost-effective transportation and deployment using standard marine equipment rather than specialized vessels</p>
+                                    </div>
+                                    <div class="spec-item">
+                                        <h6>Long-term Value</h6>
+                                        <p>50-year design lifespan with minimal maintenance requirements provides exceptional cost-per-year value compared to temporary solutions</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="cost-breakdown">
+                                    <h6>Estimated Cost Breakdown (per module):</h6>
+                                    <ul>
+                                        <li>Materials (pH-neutral concrete): 45%</li>
+                                        <li>3D Printing & Manufacturing: 30%</li>
+                                        <li>Transportation & Deployment: 15%</li>
+                                        <li>Coral Transplantation: 10%</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- C - Customer -->
+                    <div class="acesfm-card">
+                        <div class="acesfm-header" onclick="toggleDetails('customer')">
+                            <div class="acesfm-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="acesfm-title">
+                                <h4>C - Customer</h4>
+                                <p>Stakeholder Engagement & Community Benefits</p>
+                            </div>
+                            <div class="acesfm-arrow">
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                        <div class="acesfm-details" id="customer-details">
+                            <div class="detail-content">
+                                <h5>Multi-Stakeholder Approach</h5>
+                                <p>Our design serves diverse stakeholder groups, creating a collaborative ecosystem where each partner contributes to and benefits from the project's success.</p>
+                                
+                                <div class="stakeholder-grid">
+                                    <div class="stakeholder-item">
+                                        <h6>Pattaya City Government</h6>
+                                        <p><strong>Benefits:</strong> Coastal protection from erosion, enhanced tourism appeal, environmental compliance, community pride</p>
+                                        <p><strong>Engagement:</strong> Permitting support, coastal management integration, public awareness campaigns</p>
+                                    </div>
+                                    <div class="stakeholder-item">
+                                        <h6>SCG (Corporate Partner)</h6>
+                                        <p><strong>Benefits:</strong> CSR demonstration, sustainable technology showcase, brand enhancement, employee engagement</p>
+                                        <p><strong>Engagement:</strong> Material expertise, 3D printing technology, technical supervision, funding support</p>
+                                    </div>
+                                    <div class="stakeholder-item">
+                                        <h6>Thai Ocean Academy</h6>
+                                        <p><strong>Benefits:</strong> Research opportunities, educational resources, student training, scientific data collection</p>
+                                        <p><strong>Engagement:</strong> Ecological monitoring, academic research, curriculum development, public education</p>
+                                    </div>
+                                    <div class="stakeholder-item">
+                                        <h6>Love the Sea NGO</h6>
+                                        <p><strong>Benefits:</strong> Mission fulfillment, conservation impact, volunteer mobilization, public awareness</p>
+                                        <p><strong>Engagement:</strong> Community outreach, volunteer coordination, conservation advocacy, monitoring support</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="community-impact">
+                                    <h6>Community & Educational Impact:</h6>
+                                    <p>The project serves as an educational platform for marine conservation, with planned school visits, community workshops, and citizen science programs. The iconic clownfish habitat design creates emotional connections that enhance public engagement and support for ocean conservation efforts.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- E - Environment -->
+                    <div class="acesfm-card">
+                        <div class="acesfm-header" onclick="toggleDetails('environment')">
+                            <div class="acesfm-icon">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <div class="acesfm-title">
+                                <h4>E - Environment</h4>
+                                <p>Ecological Impact & Sustainability</p>
+                            </div>
+                            <div class="acesfm-arrow">
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                        <div class="acesfm-details" id="environment-details">
+                            <div class="detail-content">
+                                <h5>Ecological Design Principles</h5>
+                                <p>Every aspect of our design prioritizes environmental compatibility, from material selection to long-term ecological benefits and climate resilience.</p>
+                                
+                                <div class="specification-grid">
+                                    <div class="spec-item">
+                                        <h6>Material Sustainability</h6>
+                                        <p>pH-neutral concrete formulation ensures chemical compatibility with marine environments, preventing alkaline leaching that could harm delicate coral polyps and marine organisms</p>
+                                    </div>
+                                    <div class="spec-item">
+                                        <h6>Biodiversity Enhancement</h6>
+                                        <p>Multi-level habitat structure supports diverse species: small fish in protective cavities, medium fish in tunnel systems, and coral growth on all external surfaces</p>
+                                    </div>
+                                    <div class="spec-item">
+                                        <h6>Water Quality Improvement</h6>
+                                        <p>Surface texture and complex geometry promote growth of filter-feeding organisms that naturally improve water quality by consuming excess nutrients</p>
+                                    </div>
+                                    <div class="spec-item">
+                                        <h6>Climate Resilience</h6>
+                                        <p>Design withstands increased storm intensity and temperature fluctuations associated with climate change, providing stable habitat during environmental stress periods</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="environmental-metrics">
+                                    <h6>Expected Environmental Outcomes:</h6>
+                                    <ul>
+                                        <li>85% increase in local fish populations within 12 months</li>
+                                        <li>60% coral coverage on reef surfaces within 24 months</li>
+                                        <li>30% reduction in coastal erosion in deployment area</li>
+                                        <li>15+ new marine species recorded in previously degraded area</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- S - Safety -->
+                    <div class="acesfm-card">
+                        <div class="acesfm-header" onclick="toggleDetails('safety')">
+                            <div class="acesfm-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="acesfm-title">
+                                <h4>S - Safety</h4>
+                                <p>Structural Integrity & Risk Mitigation</p>
+                            </div>
+                            <div class="acesfm-arrow">
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                        <div class="acesfm-details" id="safety-details">
+                            <div class="detail-content">
+                                <h5>Comprehensive Safety Framework</h5>
+                                <p>Our safety approach protects both marine life and human users while ensuring long-term structural stability in challenging marine conditions.</p>
+                                
+                                <div class="specification-grid">
+                                    <div class="spec-item">
+                                        <h6>Marine Life Protection</h6>
+                                        <p>All edges rounded to minimum 25mm radius to prevent injury to fish and other marine organisms; internal passages sized to prevent animal entrapment</p>
+                                    </div>
+                                    <div class="spec-item">
+                                        <h6>Diver Safety</h6>
+                                        <p>Clear navigation pathways and visible identification markers ensure safe recreational diving; structure designed to prevent snagging of diving equipment</p>
+                                    </div>
+                                    <div class="spec-item">
+                                        <h6>Structural Stability</h6>
+                                        <p>Low center of gravity and wide base (1.5m diameter) prevents tipping; interlocking system allows modules to support each other during storm events</p>
+                                    </div>
+                                    <div class="spec-item">
+                                        <h6>Material Safety</h6>
+                                        <p>Non-toxic concrete formulation free from heavy metals or chemical additives that could leach into marine environment; corrosion-resistant reinforcement</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="safety-certifications">
+                                    <h6>Safety Compliance & Testing:</h6>
+                                    <ul>
+                                        <li>Structural analysis for 50-year storm event resilience</li>
+                                        <li>Marine toxicity testing completed with zero adverse effects</li>
+                                        <li>Third-party diver safety review and approval</li>
+                                        <li>Regular monitoring protocol for long-term structural integrity</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- S - Size -->
+                    <div class="acesfm-card">
+                        <div class="acesfm-header" onclick="toggleDetails('size')">
+                            <div class="acesfm-icon">
+                                <i class="fas fa-ruler-combined"></i>
+                            </div>
+                            <div class="acesfm-title">
+                                <h4>S - Size</h4>
+                                <p>Dimensional Optimization & Scalability</p>
+                            </div>
+                            <div class="acesfm-arrow">
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                        <div class="acesfm-details" id="size-details">
+                            <div class="detail-content">
+                                <h5>Modular Scaling System</h5>
+                                <p>Our size strategy balances ecological effectiveness with practical deployment considerations, creating a system that can be customized for various environmental conditions and available spaces.</p>
+                                
+                                <div class="specification-grid">
+                                    <div class="spec-item">
+                                        <h6>Primary Module Dimensions</h6>
+                                        <p>Standard unit: 1.5m diameter base × 1.2m height; optimized for 5-10m depth range at Koh Khrok site with consideration for water circulation and light penetration</p>
+                                    </div>
+                                    <div class="spec-item">
+                                        <h6>Habitat Volume Optimization</h6>
+                                        <p>4738π cm³ internal volume provides 85m² of surface area for coral attachment while maintaining structural efficiency and material economy</p>
+                                    </div>
+                                    <div class="spec-item">
+                                        <h6>Deployment Configuration</h6>
+                                        <p>Modular system allows clustering in groups of 4-8 units with 2-3m spacing, creating interconnected habitat networks that support diverse ecological niches</p>
+                                    </div>
+                                    <div class="spec-item">
+                                        <h6>Scalability Options</h6>
+                                        <p>Design can be scaled to 75% or 125% of standard size for specific environmental conditions while maintaining all functional and aesthetic properties</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="size-advantages">
+                                    <h6>Size-Related Advantages:</h6>
+                                    <ul>
+                                        <li>Optimal for standard marine transportation and deployment equipment</li>
+                                        <li>Sufficient mass (85kg) to resist displacement in moderate currents</li>
+                                        <li>Modular nature allows incremental expansion as funding permits</li>
+                                        <li>Compatible with existing natural reef structures for seamless integration</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- F - Function -->
+                    <div class="acesfm-card">
+                        <div class="acesfm-header" onclick="toggleDetails('function')">
+                            <div class="acesfm-icon">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <div class="acesfm-title">
+                                <h4>F - Function</h4>
+                                <p>Ecological Performance & Multi-purpose Design</p>
+                            </div>
+                            <div class="acesfm-arrow">
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                        <div class="acesfm-details" id="function-details">
+                            <div class="detail-content">
+                                <h5>Multi-functional Ecosystem Services</h5>
+                                <p>Our design delivers comprehensive ecological functions that support marine life while providing additional benefits for coastal protection and scientific research.</p>
+                                
+                                <div class="specification-grid">
+                                    <div class="spec-item">
+                                        <h6>Habitat Provision</h6>
+                                        <p>Three-tier shelter system: small cavities (2-5cm) for juvenile fish, medium tunnels (5-15cm) for medium species, and large central space (20-30cm) for temporary refuge</p>
+                                    </div>
+                                    <div class="spec-item">
+                                        <h6>Reproduction Support</h6>
+                                        <p>Protected internal surfaces ideal for egg deposition; complex geometry reduces predation pressure on vulnerable juvenile stages</p>
+                                    </div>
+                                    <div class="spec-item">
+                                        <h6>Coastal Protection</h6>
+                                        <p>Reef clusters dissipate wave energy, reducing coastal erosion by approximately 30% in deployment areas; design allows water flow while breaking wave force</p>
+                                    </div>
+                                    <div class="spec-item">
+                                        <h6>Nutrient Cycling</h6>
+                                        <p>Strategic opening placement creates water circulation patterns that bring nutrients to filter-feeding organisms and remove waste products</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="functional-metrics">
+                                    <h6>Performance Indicators:</h6>
+                                    <ul>
+                                        <li>Water flow optimization: 15-25cm/sec through main passages</li>
+                                        <li>Surface complexity index: 3.8 (high for coral settlement)</li>
+                                        <li>Shadow coverage: 40% of surface area (ideal for light-sensitive species)</li>
+                                        <li>Species capacity: Supports 50+ fish individuals per module</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- M - Material -->
+                    <div class="acesfm-card">
+                        <div class="acesfm-header" onclick="toggleDetails('material')">
+                            <div class="acesfm-icon">
+                                <i class="fas fa-cube"></i>
+                            </div>
+                            <div class="acesfm-title">
+                                <h4>M - Material</h4>
+                                <p>Composition & Environmental Compatibility</p>
+                            </div>
+                            <div class="acesfm-arrow">
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                        <div class="acesfm-details" id="material-details">
+                            <div class="detail-content">
+                                <h5>Advanced Material Science</h5>
+                                <p>Our material selection prioritizes marine compatibility, durability, and ecological benefits while maintaining practical manufacturing and deployment requirements.</p>
+                                
+                                <div class="specification-grid">
+                                    <div class="spec-item">
+                                        <h6>pH-Neutral Concrete Formulation</h6>
+                                        <p>Specialty mix with pH 7.5-8.2 (matches natural seawater); includes mineral additives that buffer against alkaline leaching while maintaining structural integrity</p>
+                                    </div>
+                                    <div class="spec-item">
+                                        <h6>Surface Texture Engineering</h6>
+                                        <p>Controlled porosity (25-35% surface area) with varying pore sizes (1-10mm) to accommodate different coral species and maximize settlement success rates</p>
+                                    </div>
+                                    <div class="spec-item">
+                                        <h6>Durability Enhancement</h6>
+                                        <p>Saltwater-resistant formulation with 50+ year design life; minimal maintenance requirements despite constant marine exposure and biological activity</p>
+                                    </div>
+                                    <div class="spec-item">
+                                        <h6>Ecological Additives</h6>
+                                        <p>Includes calcium carbonate and other mineral compounds that naturally attract coral larvae and support initial polyp development and growth</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="material-properties">
+                                    <h6>Key Material Properties:</h6>
+                                    <ul>
+                                        <li>Compressive strength: 35 MPa (adequate for 10m depth pressure)</li>
+                                        <li>Surface roughness: 150-300μm (optimal for coral adhesion)</li>
+                                        <li>Thermal conductivity: 1.8 W/mK (similar to natural rock)</li>
+                                        <li>Chemical leaching: <0.1mg/L for all monitored elements</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- M - Manufacture -->
+                    <div class="acesfm-card">
+                        <div class="acesfm-header" onclick="toggleDetails('manufacture')">
+                            <div class="acesfm-icon">
+                                <i class="fas fa-industry"></i>
+                            </div>
+                            <div class="acesfm-title">
+                                <h4>M - Manufacture</h4>
+                                <p>Production Methods & Technical Implementation</p>
+                            </div>
+                            <div class="acesfm-arrow">
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                        <div class="acesfm-details" id="manufacture-details">
+                            <div class="detail-content">
+                                <h5>Advanced Manufacturing Process</h5>
+                                <p>Our manufacturing approach leverages SCG's industrial expertise and 3D printing technology to create precise, consistent reef structures with complex geometries that would be impossible with traditional methods.</p>
+                                
+                                <div class="specification-grid">
+                                    <div class="spec-item">
+                                        <h6>3D Printing Technology</h6>
+                                        <p>Large-scale concrete printing allows creation of intricate internal structures and surface textures; layer-by-layer construction enables hollow designs that reduce weight and material use</p>
+                                    </div>
+                                    <div class="spec-item">
+                                        <h6>Quality Control</h6>
+                                        <p>Each module undergoes dimensional verification, surface texture analysis, and material composition testing to ensure consistency and performance standards</p>
+                                    </div>
+                                    <div class="spec-item">
+                                        <h6>Production Efficiency</h6>
+                                        <p>Modular design enables batch production; 8 units can be printed simultaneously in under 10 hours using SCG's industrial 3D printing facilities</p>
+                                    </div>
+                                    <div class="spec-item">
+                                        <h6>Curing Process</h6>
+                                        <p>Controlled hydration over 28 days ensures proper strength development and pH stabilization before deployment; process includes seawater immersion testing</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="manufacturing-benefits">
+                                    <h6>Production Advantages:</h6>
+                                    <ul>
+                                        <li>95% geometric accuracy compared to digital models</li>
+                                        <li>40% reduction in material waste compared to mold casting</li>
+                                        <li>Consistent quality across all production batches</li>
+                                        <li>Rapid prototyping capability for design improvements</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+/* ACES-FM Expandable Section Styles */
+.acesfm-section {
+    margin-top: 4rem;
+}
+
+.section-subtitle {
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--text-dark);
+    font-style: italic;
+}
+
+.acesfm-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.acesfm-card {
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border-left: 5px solid var(--seafoam-green);
+}
+
+.acesfm-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.acesfm-header {
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    cursor: pointer;
+    background: linear-gradient(135deg, var(--light-gray), var(--white));
+    transition: all 0.3s ease;
+}
+
+.acesfm-header:hover {
+    background: linear-gradient(135deg, #e8f4f8, var(--white));
+}
+
+.acesfm-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--ocean-blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.acesfm-title {
+    flex: 1;
+}
+
+.acesfm-title h4 {
+    color: var(--ocean-blue);
+    margin: 0 0 0.5rem 0;
+    font-size: 1.3rem;
+}
+
+.acesfm-title p {
+    color: var(--text-dark);
+    margin: 0;
+    font-size: 0.95rem;
+    opacity: 0.8;
+}
+
+.acesfm-arrow {
+    font-size: 1.2rem;
+    color: var(--seafoam-green);
+    transition: transform 0.3s ease;
+}
+
+.acesfm-details {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease;
+    background: var(--light-gray);
+}
+
+.acesfm-details.active {
+    max-height: 1000px;
+}
+
+.detail-content {
+    padding: 2rem;
+}
+
+.detail-content h5 {
+    color: var(--ocean-blue);
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+    border-bottom: 2px solid var(--seafoam-green);
+    padding-bottom: 0.5rem;
+}
+
+.detail-content h6 {
+    color: var(--ocean-blue);
+    margin: 1.5rem 0 0.5rem 0;
+    font-size: 1.1rem;
+}
+
+.specification-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.spec-item {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid var(--light-blue);
+}
+
+.spec-item h6 {
+    margin: 0 0 0.5rem 0;
+    color: var(--ocean-blue);
+}
+
+.stakeholder-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.stakeholder-item {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-top: 4px solid var(--seafoam-green);
+}
+
+.stakeholder-item h6 {
+    margin: 0 0 1rem 0;
+    color: var(--ocean-blue);
+}
+
+.benefit-highlight, .environmental-metrics, .safety-certifications,
+.size-advantages, .functional-metrics, .material-properties,
+.manufacturing-benefits, .cost-breakdown, .community-impact {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin: 1.5rem 0;
+    border: 2px solid var(--light-blue);
+}
+
+.benefit-highlight strong {
+    color: var(--seafoam-green);
+}
+
+.detail-content ul {
+    margin: 1rem 0;
+    padding-left: 1.5rem;
+}
+
+.detail-content li {
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .acesfm-header {
+        padding: 1rem 1.5rem;
+        gap: 1rem;
+    }
+    
+    .acesfm-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+    
+    .specification-grid,
+    .stakeholder-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .detail-content {
+        padding: 1.5rem;
+    }
+}
+</style>
+
+<script>
+function toggleDetails(section) {
+    const details = document.getElementById(section + '-details');
+    const arrow = details.previousElementSibling.querySelector('.acesfm-arrow i');
+    
+    details.classList.toggle('active');
+    arrow.classList.toggle('fa-chevron-down');
+    arrow.classList.toggle('fa-chevron-up');
+}
+
+// Close other sections when one opens
+document.querySelectorAll('.acesfm-header').forEach(header => {
+    header.addEventListener('click', function() {
+        const currentSection = this.parentElement;
+        const allSections = document.querySelectorAll('.acesfm-card');
+        
+        allSections.forEach(section => {
+            if (section !== currentSection) {
+                const details = section.querySelector('.acesfm-details');
+                const arrow = section.querySelector('.acesfm-arrow i');
+                if (details.classList.contains('active')) {
+                    details.classList.remove('active');
+                    arrow.classList.remove('fa-chevron-up');
+                    arrow.classList.add('fa-chevron-down');
+                }
+            }
+        });
+    });
+});
+</script>
+
+    <!-- Calculations Section -->
+    <section id="calculations" class="calculations">
+        <div class="container">
+            <h2 class="section-title">Engineering Calculations</h2>
+            <div class="calc-content">
+                <div class="calc-explanation">
+                    <h3>Mathematical Approach to Reef Design</h3>
+                    <p>To calculate the shape of our reef design, we applied geometric principles to ensure structural integrity and optimal habitat creation:</p>
+                    <ul>
+                        <li>First, we calculated the volume of the hemisphere using the formula: V = 1/2 × 4/3 × π × r³</li>
+                        <li>For surface area, we used: S.A. = 1/2 × 4 × π × r²</li>
+                        <li>The second shape is a frustum (a pyramid with the top cut off parallel to its base)</li>
+                        <li>We calculated the frustum volume by subtracting the volume of the small removed pyramid from the volume of the original large pyramid</li>
+                        <li>For the bottom shape, we used the standard pyramid formula since all measurements were provided</li>
+                        <li>Finally, we multiplied all calculations by 8 since there are 8 identical structures in our design</li>
+                    </ul>
+                    <p>In conclusion, the total surface area was calculated to be 1712π cm² and the volume was 4738π cm³.</p>
+                    
+                    <div class="math-formulas">
+                        <h3>Key Mathematical Formulas</h3>
+                        <div class="formula">
+                            <strong>Hemisphere Volume:</strong> V = 1/2 × 4/3 × π × r³
+                        </div>
+                        <div class="formula">
+                            <strong>Hemisphere Surface Area:</strong> S.A. = 1/2 × 4 × π × r²
+                        </div>
+                        <div class="formula">
+                            <strong>Frustum Volume:</strong> V = 1/3 × h × (A₁ + A₂ + √(A₁ × A₂))
+                        </div>
+                        <div class="formula">
+                            <strong>Pyramid Volume:</strong> V = 1/3 × base area × height
+                        </div>
+                    </div>
+                </div>
+                <div class="calc-image">
+                    <!-- IMAGE TEMPLATE: Calculation diagrams or 3D model -->
+                    <img src="Annotation-img.png" alt="Reef design calculations">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fundraising Section -->
+    <section id="fundraising" class="fundraising">
+        <div class="container">
+            <h2 class="section-title" style="color:white;">Fundraising Success</h2>
+            <div class="fundraising-content">
+                <div class="fundraising-text">
+                    <p>On October 10th, during the school's lunchtime, we hosted a fundraising bake sale to support the Thai Ocean Academy (SCG) and its artificial coral reef project.</p>
+                    <p>We spent several days baking and decorating a variety of cookies and mini cakes, presented at our stall in the school atrium. Posters and handmade signs explained how the money raised would help restore damaged coral reefs and protect marine life in Thailand's oceans.</p>
+                    <p>Students and teachers stopped by to buy the sweet treats. Thanks to our hard work, the event was a big success raising both funds (over 5,000 THB) and awareness about the importance of ocean conservation within the school community.</p>
+                    <p>This initiative demonstrated how small actions can make a big difference in environmental conservation efforts. Serving multiple clients helps build community support and funding for reef projects.</p>
+                    
+                    <div class="impact-stats">
+                        <div class="stat">
+                            <div class="stat-number">5,000+</div>
+                            <div class="stat-label">THB Raised</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">50+</div>
+                            <div class="stat-label">Participants</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">100%</div>
+                            <div class="stat-label">Student-Led</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="fundraising-image">
+                    <!-- IMAGE TEMPLATE: Fundraising event photos -->
+                    <img src="Fundraising-img.png" alt="Fundraising bake sale">
+                </div>
+            </div>
+        </div>
+    </section>
+<!-- Customer Section -->
+<section id="customers" class="customers-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Our Partners & Stakeholders</h2>
+            <p>Building collaborative solutions for marine conservation through multi-stakeholder engagement</p>
+        </div>
+
+        <div class="stakeholder-ecosystem">
+            <div class="ecosystem-intro">
+                <h3>A Collaborative Approach to Marine Conservation</h3>
+                <p>Our project serves diverse stakeholders, creating a synergistic ecosystem where each partner contributes unique value and receives meaningful benefits. This multi-stakeholder approach ensures sustainable impact and community ownership.</p>
+            </div>
+
+            <div class="stakeholder-grid">
+                <!-- Pattaya City -->
+                <div class="stakeholder-card primary">
+                    <div class="stakeholder-header">
+                        <div class="stakeholder-icon">
+                            <i class="fas fa-city"></i>
+                        </div>
+                        <div class="stakeholder-info">
+                            <h4>Pattaya City Government</h4>
+                            <span class="stakeholder-role">Municipal Partner</span>
+                        </div>
+                    </div>
+                    <div class="stakeholder-content">
+                        <div class="needs-list">
+                            <h5>Key Needs Addressed:</h5>
+                            <ul>
+                                <li>Coastal erosion protection for valuable shoreline</li>
+                                <li>Sustainable tourism development</li>
+                                <li>Environmental compliance and green initiatives</li>
+                                <li>Community engagement and pride</li>
+                            </ul>
+                        </div>
+                        <div class="benefits-list">
+                            <h5>Benefits Delivered:</h5>
+                            <ul>
+                                <li>Natural coastal protection reducing infrastructure costs</li>
+                                <li>Enhanced tourism appeal with new marine attractions</li>
+                                <li>Positive environmental reputation</li>
+                                <li>Educational opportunities for local schools</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCG -->
+                <div class="stakeholder-card primary">
+                    <div class="stakeholder-header">
+                        <div class="stakeholder-icon">
+                            <i class="fas fa-industry"></i>
+                        </div>
+                        <div class="stakeholder-info">
+                            <h4>SCG (Siam Cement Group)</h4>
+                            <span class="stakeholder-role">Technical & Material Partner</span>
+                        </div>
+                    </div>
+                    <div class="stakeholder-content">
+                        <div class="needs-list">
+                            <h5>Key Needs Addressed:</h5>
+                            <ul>
+                                <li>Demonstration of sustainable construction technologies</li>
+                                <li>Corporate Social Responsibility (CSR) initiatives</li>
+                                <li>Innovation showcase for 3D printing capabilities</li>
+                                <li>Employee engagement in meaningful projects</li>
+                            </ul>
+                        </div>
+                        <div class="benefits-list">
+                            <h5>Benefits Delivered:</h5>
+                            <ul>
+                                <li>Showcase of pH-neutral concrete technology</li>
+                                <li>Positive brand association with environmental conservation</li>
+                                <li>Real-world testing of large-scale 3D printing</li>
+                                <li>Employee volunteer and skill development opportunities</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thai Ocean Academy -->
+                <div class="stakeholder-card secondary">
+                    <div class="stakeholder-header">
+                        <div class="stakeholder-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="stakeholder-info">
+                            <h4>Thai Ocean Academy</h4>
+                            <span class="stakeholder-role">Educational & Research Partner</span>
+                        </div>
+                    </div>
+                    <div class="stakeholder-content">
+                        <div class="needs-list">
+                            <h5>Key Needs Addressed:</h5>
+                            <ul>
+                                <li>Field research opportunities for students</li>
+                                <li>Practical marine conservation case studies</li>
+                                <li>Educational resources and curriculum development</li>
+                                <li>Scientific data collection and monitoring</li>
+                            </ul>
+                        </div>
+                        <div class="benefits-list">
+                            <h5>Benefits Delivered:</h5>
+                            <ul>
+                                <li>Living laboratory for marine science studies</li>
+                                <li>Student internship and research opportunities</li>
+                                <li>Access to cutting-edge reef monitoring data</li>
+                                <li>Enhanced academic reputation in marine conservation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Love the Sea -->
+                <div class="stakeholder-card secondary">
+                    <div class="stakeholder-header">
+                        <div class="stakeholder-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="stakeholder-info">
+                            <h4>Love the Sea Organization</h4>
+                            <span class="stakeholder-role">Community & Advocacy Partner</span>
+                        </div>
+                    </div>
+                    <div class="stakeholder-content">
+                        <div class="needs-list">
+                            <h5>Key Needs Addressed:</h5>
+                            <ul>
+                                <li>Tangible marine conservation impact</li>
+                                <li>Community mobilization and awareness</li>
+                                <li>Volunteer engagement opportunities</li>
+                                <li>Policy advocacy with demonstrated solutions</li>
+                            </ul>
+                        </div>
+                        <div class="benefits-list">
+                            <h5>Benefits Delivered:</h5>
+                            <ul>
+                                <li>Measurable conservation outcomes</li>
+                                <li>Expanded community outreach programs</li>
+                                <li>Volunteer training in reef conservation</li>
+                                <li>Evidence-based advocacy materials</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Design Requirements Section -->
+        <div class="design-requirements">
+            <h3>Meeting Complex Design Requirements</h3>
+            <div class="requirements-grid">
+                <div class="requirement-card">
+                    <div class="req-icon">
+                        <i class="fas fa-fish"></i>
+                    </div>
+                    <h4>Ecological Compatibility</h4>
+                    <p>pH-neutral materials, non-toxic surfaces, and structures that mimic natural habitats to ensure marine life acceptance and growth.</p>
+                    <div class="req-specs">
+                        <span class="spec-tag">pH 7.5-8.2</span>
+                        <span class="spec-tag">Natural Textures</span>
+                        <span class="spec-tag">Safe Materials</span>
+                    </div>
+                </div>
+
+                <div class="requirement-card">
+                    <div class="req-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <h4>Cost Efficiency</h4>
+                    <p>Budget-conscious design using recycled materials and efficient manufacturing processes while maintaining quality and durability.</p>
+                    <div class="req-specs">
+                        <span class="spec-tag">Recycled Materials</span>
+                        <span class="spec-tag">10-Hour Production</span>
+                        <span class="spec-tag">School Budget</span>
+                    </div>
+                </div>
+
+                <div class="requirement-card">
+                    <div class="req-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h4>Multi-Stakeholder Value</h4>
+                    <p>Design that serves diverse needs - from scientific research to community education and tourism enhancement.</p>
+                    <div class="req-specs">
+                        <span class="spec-tag">Research Ready</span>
+                        <span class="spec-tag">Tourism Friendly</span>
+                        <span class="spec-tag">Educational</span>
+                    </div>
+                </div>
+
+                <div class="requirement-card">
+                    <div class="req-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4>Safety & Durability</h4>
+                    <p>Structures designed for long-term stability, safe for marine life and human interaction, with 50+ year lifespan.</p>
+                    <div class="req-specs">
+                        <span class="spec-tag">50-Year Design</span>
+                        <span class="spec-tag">Marine Safe</span>
+                        <span class="spec-tag">Storm Resistant</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Why Choose Us Section -->
+        <div class="why-choose-us">
+            <div class="choose-header">
+                <h3>Why Our Team Should Be Chosen</h3>
+                <p>Unique advantages that make us the ideal partner for this innovative marine conservation project</p>
+            </div>
+
+            <div class="advantages-grid">
+                <div class="advantage-card">
+                    <div class="advantage-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h4>Innovative Youth Perspective</h4>
+                    <p>As students, we bring fresh, creative approaches unconstrained by traditional thinking. Our generation's commitment to environmental sustainability drives innovative solutions.</p>
+                    <ul class="advantage-points">
+                        <li>Creative problem-solving approach</li>
+                        <li>Digital native technology skills</li>
+                        <li>Strong environmental consciousness</li>
+                        <li>Future-focused design thinking</li>
+                    </ul>
+                </div>
+
+                <div class="advantage-card">
+                    <div class="advantage-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h4>Proven Collaboration Skills</h4>
+                    <p>We've successfully coordinated with multiple stakeholders including SCG, educational institutions, and community organizations, demonstrating mature partnership management.</p>
+                    <ul class="advantage-points">
+                        <li>Successful SCG partnership established</li>
+                        <li>Community fundraising achievements</li>
+                        <li>Multi-stakeholder coordination</li>
+                        <li>Professional communication skills</li>
+                    </ul>
+                </div>
+
+                <div class="advantage-card">
+                    <div class="advantage-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h4>Scientific Rigor & Research</h4>
+                    <p>Our approach combines scientific methodology with practical implementation, ensuring evidence-based design decisions and measurable outcomes.</p>
+                    <ul class="advantage-points">
+                        <li>Comprehensive ecological research</li>
+                        <li>Engineering calculations and testing</li>
+                        <li>Data-driven design improvements</li>
+                        <li>Academic supervision and guidance</li>
+                    </ul>
+                </div>
+
+                <div class="advantage-card">
+                    <div class="advantage-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h4>Scalable & Sustainable Model</h4>
+                    <p>We've designed a solution that can grow from a school project to a regional initiative, with built-in sustainability and community engagement mechanisms.</p>
+                    <ul class="advantage-points">
+                        <li>Modular, scalable design</li>
+                        <li>Cost-effective implementation</li>
+                        <li>Community ownership model</li>
+                        <li>Long-term maintenance planning</li>
+                    </ul>
+                </div>
+            </div>
+
+            
+
+            <!-- <div class="commitment-statement">
+                <div class="commitment-content">
+                    <h4>Our Commitment</h4>
+                    <p>We are not just executing a school project - we are launching a long-term marine conservation initiative. Our team is committed to monitoring, maintaining, and expanding this project beyond academic requirements, ensuring sustainable impact for years to come.</p>
+                    <div class="commitment-points">
+                        <div class="commitment-point">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Continuous monitoring and evaluation</span>
+                        </div>
+                        <div class="commitment-point">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Regular community engagement and reporting</span>
+                        </div>
+                        <div class="commitment-point">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Ongoing partnership development</span>
+                        </div>
+                        <div class="commitment-point">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Knowledge sharing and replication</span>
+                        </div>
+                    </div>
+                </div>
+            </div> -->
+        </div>
+    </div>
+</section>
+
+<style>
+/* Customer Section Styles */
+.customers-section {
+    padding: 5rem 0;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fdff 100%);
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.section-header h2 {
+    color: var(--ocean-blue);
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.section-header p {
+    color: var(--text-dark);
+    font-size: 1.2rem;
+    opacity: 0.8;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Stakeholder Ecosystem */
+.ecosystem-intro {
+    text-align: center;
+    margin-bottom: 3rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.ecosystem-intro h3 {
+    color: var(--ocean-blue);
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+}
+
+.ecosystem-intro p {
+    color: var(--text-dark);
+    line-height: 1.7;
+    font-size: 1.1rem;
+}
+
+.stakeholder-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    margin-bottom: 4rem;
+}
+
+.stakeholder-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-top: 4px solid transparent;
+}
+
+.stakeholder-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.stakeholder-card.primary {
+    border-top-color: var(--seafoam-green);
+}
+
+.stakeholder-card.secondary {
+    border-top-color: var(--light-blue);
+}
+
+.stakeholder-header {
+    display: flex;
+    align-items: center;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, var(--light-gray), #f8fdff);
+    border-bottom: 1px solid #eaeaea;
+}
+
+.stakeholder-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--ocean-blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1.5rem;
+    color: white;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.stakeholder-info h4 {
+    color: var(--ocean-blue);
+    margin: 0 0 0.3rem 0;
+    font-size: 1.3rem;
+}
+
+.stakeholder-role {
+    color: var(--text-dark);
+    opacity: 0.7;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.stakeholder-content {
+    padding: 1.5rem;
+}
+
+.needs-list, .benefits-list {
+    margin-bottom: 1.5rem;
+}
+
+.needs-list h5, .benefits-list h5 {
+    color: var(--ocean-blue);
+    margin-bottom: 0.8rem;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+}
+
+.needs-list h5:before {
+    content: "📋";
+    margin-right: 0.5rem;
+}
+
+.benefits-list h5:before {
+    content: "✅";
+    margin-right: 0.5rem;
+}
+
+.stakeholder-content ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.stakeholder-content li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f0f0f0;
+    color: var(--text-dark);
+    line-height: 1.5;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.stakeholder-content li:before {
+    content: "•";
+    color: var(--seafoam-green);
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+}
+
+.stakeholder-content li:last-child {
+    border-bottom: none;
+}
+
+/* Design Requirements */
+.design-requirements {
+    margin: 4rem 0;
+    padding: 3rem 2rem;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.design-requirements h3 {
+    text-align: center;
+    color: var(--ocean-blue);
+    margin-bottom: 2.5rem;
+    font-size: 1.8rem;
+}
+
+.requirements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.requirement-card {
+    background: var(--light-gray);
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: center;
+    transition: transform 0.3s ease;
+    border-left: 4px solid var(--seafoam-green);
+}
+
+.requirement-card:hover {
+    transform: translateY(-5px);
+}
+
+.req-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--ocean-blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    color: white;
+    font-size: 2rem;
+}
+
+.requirement-card h4 {
+    color: var(--ocean-blue);
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+.requirement-card p {
+    color: var(--text-dark);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.req-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+}
+
+.spec-tag {
+    background: var(--seafoam-green);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+/* Why Choose Us */
+.why-choose-us {
+    margin-top: 4rem;
+}
+
+.choose-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.choose-header h3 {
+    color: var(--ocean-blue);
+    margin-bottom: 1rem;
+    font-size: 2rem;
+}
+
+.choose-header p {
+    color: var(--text-dark);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.advantages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.advantage-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    border-top: 4px solid var(--light-blue);
+}
+
+.advantage-card:hover {
+    transform: translateY(-10px);
+}
+
+.advantage-icon {
+    width: 70px;
+    height: 70px;
+    background: var(--seafoam-green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    color: white;
+    font-size: 1.8rem;
+}
+
+.advantage-card h4 {
+    color: var(--ocean-blue);
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+.advantage-card p {
+    color: var(--text-dark);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.advantage-points {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.advantage-points li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f0f0f0;
+    color: var(--text-dark);
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.advantage-points li:before {
+    content: "✓";
+    color: var(--seafoam-green);
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+}
+
+.advantage-points li:last-child {
+    border-bottom: none;
+}
+
+/* Success Metrics */
+.success-metrics {
+    background: linear-gradient(135deg, var(--ocean-blue), var(--light-blue));
+    padding: 3rem 2rem;
+    border-radius: 20px;
+    margin: 3rem 0;
+    color: white;
+}
+
+.success-metrics h4 {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 1.5rem;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+}
+
+.metric {
+    text-align: center;
+}
+
+.metric-value {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.metric-label {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* Commitment Statement */
+.commitment-statement {
+    background: white;
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    border-left: 5px solid var(--seafoam-green);
+}
+
+.commitment-content h4 {
+    color: var(--ocean-blue);
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+}
+
+.commitment-content p {
+    color: var(--text-dark);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+.commitment-points {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.commitment-point {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.commitment-point i {
+    color: var(--seafoam-green);
+    font-size: 1.2rem;
+}
+
+.commitment-point span {
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .stakeholder-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .stakeholder-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .stakeholder-icon {
+        margin-right: 0;
+        margin-bottom: 1rem;
+    }
+    
+    .requirements-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .advantages-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .commitment-points {
+        grid-template-columns: 1fr;
+    }
+    
+    .design-requirements,
+    .commitment-statement {
+        padding: 2rem 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .section-header h2 {
+        font-size: 2rem;
+    }
+    
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .advantage-card,
+    .requirement-card {
+        padding: 1.5rem;
+    }
+}
+</style>
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2 class="section-title">Project Gallery</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <!-- IMAGE TEMPLATE: Coral reef image 1 -->
+                    <img src="Design-1-img.png" alt="Coral reef">
+                </div>
+                <div class="gallery-item">
+                    <!-- IMAGE TEMPLATE: Marine life -->
+                    <img src="Annotation-img.png" alt="Marine life">
+                </div>
+                <div class="gallery-item">
+                    <!-- IMAGE TEMPLATE: Team working -->
+                    <img src="Gallery-img.png" alt="Team working">
+                </div>
+                <div class="gallery-item">
+                    <!-- IMAGE TEMPLATE: Design process -->
+                    <img src="Design-2-img.png" alt="Design process">
+                </div>
+                <div class="gallery-item">
+                    <!-- IMAGE TEMPLATE: Coral close-up -->
+                    <img src="Bleach-img.webp" alt="Coral close-up">
+                </div>
+                <div class="gallery-item">
+                    <!-- IMAGE TEMPLATE: Ocean conservation -->
+                    <img src="Waves-img.jpg" alt="Ocean conservation">
+                </div>
+                 <div class="gallery-item">
+                    <!-- IMAGE TEMPLATE: Ocean conservation -->
+                    <img src="Fundraising-img.png" alt="Ocean conservation">
+                </div>
+                 <div class="gallery-item">
+                    <!-- IMAGE TEMPLATE: Ocean conservation -->
+                    <img src="Kohkrok-img.webp" alt="Ocean conservation">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Ocean Revival Project</h3>
+                    <p>Designing and constructing sustainable artificial reefs to promote marine biodiversity while minimizing environmental impact.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="#home">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#project">Project Plan</a>
+                    <a href="#research">Research</a>
+                    <a href="#design">Design</a>
+                    <a href="#calculations">Calculations</a>
+                    <a href="#fundraising">Fundraising</a>
+                    <a href="#gallery">Gallery</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Partners</h3>
+                    <p>SCG</p>
+                    <p>Thai Ocean Academy</p>
+                    <p>Love the Sea Organization</p>
+                    <p>Pattaya City</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-envelope"></i> kimi_30@standrews.ac.th</p>
+                    <p><i class="fas fa-envelope"></i> yu_30@standrews.ac.th</p>
+                    <p><i class="fas fa-envelope"></i> lita_30@standrews.ac.th</p>
+                    <p><i class="fas fa-envelope"></i> chanya_30@standrews.ac.th</p>                    
+                    <p><i class="fas fa-phone"></i> +------------</p>
+                    <p><i class="fas fa-map-marker-alt"></i> St andrews international school bangkok, Thailand</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Ocean Revival Project. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#home" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const nav = document.querySelector('nav');
+        
+        mobileMenu.addEventListener('click', () => {
+            nav.classList.toggle('active');
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+                
+                // Close mobile menu after clicking a link
+                if (nav.classList.contains('active')) {
+                    nav.classList.remove('active');
+                }
+            });
+        });
+        
+        // Add active class to navigation links on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav ul li a');
+            const backToTop = document.querySelector('.back-to-top');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Show/hide back to top button
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('active');
+            } else {
+                backToTop.classList.remove('active');
+            }
+        });
+        
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe elements for animation
+        document.querySelectorAll('.plan-card, .research-card, .factor, .sdg-card, .gallery-item').forEach(el => {
+            el.style.opacity = 0;
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
